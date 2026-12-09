@@ -1,4 +1,4 @@
-# dong_goi.ps1 - Đóng gói bộ cài đặt công cụ SketchUp Sync v2.0 (không kèm dữ liệu sao lưu/khôi phục)
+﻿# dong_goi.ps1 - Đóng gói bộ cài đặt công cụ SketchUp Sync v2.0 (không kèm dữ liệu sao lưu/khôi phục)
 param(
     [switch]$IncludePortableZip = $false
 )
@@ -8,6 +8,7 @@ $ErrorActionPreference = "Stop"
 $scriptDir = $PSScriptRoot
 if (-not $scriptDir) { $scriptDir = (Get-Location).Path }
 $distDir = Join-Path $scriptDir "dist"
+$setupAppDir = Join-Path (Split-Path -Parent $scriptDir) "Setup\App\SketchUp_Backup_Restore"
 $desktopDir = [Environment]::GetFolderPath("Desktop")
 
 $isccCandidates = @(
@@ -44,7 +45,9 @@ if (-not (Test-Path -LiteralPath $setupSrc)) {
 
 $desktopSetup = Join-Path $desktopDir $setupName
 Copy-Item -LiteralPath $setupSrc -Destination $desktopSetup -Force
-Write-Host "    -> Da luu file cai dat duy nhat tai Desktop: $desktopSetup" -ForegroundColor Green
+if (-not (Test-Path -LiteralPath $setupAppDir)) { New-Item -ItemType Directory -Path $setupAppDir -Force | Out-Null }
+Copy-Item -LiteralPath $setupSrc -Destination (Join-Path $setupAppDir $setupName) -Force
+Write-Host "    -> Da luu file cai dat tai Desktop & Setup\App: $setupAppDir\$setupName" -ForegroundColor Green
 
 # 2. Tùy chọn tạo thêm bản Portable ZIP (chỉ chạy khi truyền -IncludePortableZip)
 if ($IncludePortableZip) {
@@ -72,7 +75,8 @@ if ($IncludePortableZip) {
     if (Test-Path -LiteralPath $tempStage) {
         Remove-Item -LiteralPath $tempStage -Recurse -Force -ErrorAction SilentlyContinue
     }
-    Write-Host "    -> Da tao Portable ZIP tai dist: $zipPath" -ForegroundColor Green
+    Copy-Item -LiteralPath $zipPath -Destination (Join-Path $setupAppDir "Backup_Sketchup_V2.0_Portable.zip") -Force
+    Write-Host "    -> Da tao Portable ZIP tai dist & Setup\App: $zipPath" -ForegroundColor Green
 }
 
 Write-Host "`n========================================================" -ForegroundColor Cyan

@@ -3,7 +3,7 @@
 ================================================================================
 Tác giả: CLV (CLV Design) • Zalo hỗ trợ: 0394096677
 Tương thích: SketchUp 2023, 2024, 2025, 2026+ (Windows 10 / 11 64-bit)
-Thư mục công cụ: H:\My Drive\AI_Antigravity\4_Plugin\Sao Luu & Khoi Phuc Giao Dien SketchUp
+Thư mục dự án: D:\Chien_Rio\AI_Antygravity\SketchUp_Backup_Restore
 
 1. CÁC HẠNG MỤC HỖ TRỢ ĐỒNG BỘ (CÓ CHECKBOX TÍCH CHỌN RIÊNG TỪNG MỤC):
 --------------------------------------------------------------------------------
