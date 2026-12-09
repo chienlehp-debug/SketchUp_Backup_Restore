@@ -1,0 +1,20 @@
+# Build & Release outputs
+dist/
+installer_output/
+*.exe
+*.msi
+
+# User backup archives & history (keep local only, never commit personal backups)
+lich_su_sao_luu/
+*.zip
+*.rar
+*.7z
+*.bak
+*.bak_*
+
+# Temp & OS files
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,68 @@
+﻿================================================================================
+   BỘ CÔNG CỤ SAO LƯU & ĐỒNG BỘ SKETCHUP TOÀN DIỆN v2.0 (TẠO BỞI CLV)
+================================================================================
+Tác giả: CLV (CLV Design) • Zalo hỗ trợ: 0394096677
+Tương thích: SketchUp 2023, 2024, 2025, 2026+ (Windows 10 / 11 64-bit)
+Thư mục công cụ: H:\My Drive\AI_Antigravity\4_Plugin\Sao Luu & Khoi Phuc Giao Dien SketchUp
+
+1. CÁC HẠNG MỤC HỖ TRỢ ĐỒNG BỘ (CÓ CHECKBOX TÍCH CHỌN RIÊNG TỪNG MỤC):
+--------------------------------------------------------------------------------
+  [1] Giao diện (Toolbar, Khay Tray & Bố cục cửa sổ):
+      Tọa độ & trạng thái bật/ẩn toàn bộ Toolbar (ABF, ZSU, Curic, Fredo...)
+      và các Khay Tray bên phải (Entity Info, Outliner, Materials, Tags...).
+  [2] Shortcuts (Phím tắt bàn phím):
+      Toàn bộ phím tắt tùy chỉnh trong SharedPreferences.json.
+  [3] Thiết lập Dimension:
+      Font, cỡ chữ, kiểu mũi tên, màu sắc, đường gióng và bật/tắt hiển thị Dim.
+  [4] Thiết lập Text:
+      Cài đặt 3D Text (Font, chiều cao, độ đùn, in đậm/nghiêng) & hiển thị Text.
+  [5] Thiết lập Units:
+      Đơn vị đo (mm/cm/m...), định dạng thập phân, độ chính xác, bước Snap
+      (đọc/ghi trực tiếp vào Template qua SketchUpAPI.dll) + STL/Print Units.
+  [6] Template (.skp) & Đường dẫn Template mặc định:
+      Toàn bộ file mẫu .skp trong thư mục Templates và cấu hình Template mặc định
+      (tự động đổi đường dẫn phù hợp với tên User & phiên bản SketchUp máy đích).
+  [7] Cài đặt chung SketchUp (Preferences):
+      AutoSave, kiểu click chuột, đường gióng trục, độ phân giải xuất ảnh...
+  [8] Cài đặt Plugin & Extensions:
+      Cấu hình nội bộ của các plugin (ABF, ZSU, Curic, Fredo...) và trạng thái
+      bật/tắt Extensions (tự động loại bỏ lịch sử file & dữ liệu định danh máy).
+  [9] Thư mục Plugins (.rb & dữ liệu cài đặt plugin) [Tùy chọn tích thêm]:
+      Đóng gói toàn bộ file .rb/.rbe và thư mục plugin trong Roaming\...\Plugins
+      và/hoặc chọn thêm thư mục plugin ngoài vào file .zip để mang sang máy mới.
+
+* LƯU Ý KỸ THUẬT SKETCHUP:
+  Trong SketchUp, thông số Font/Mũi tên của Model Info -> Dimensions & Screen/Leader Text
+  nằm nhúng trực tiếp bên trong file Template (.skp). Vì vậy khi muốn đồng bộ 100%
+  Dimension & Text sang máy mới, nên giữ tích chọn kèm mục [Template (.skp)].
+  Riêng mục [Units], [3D Text] và [Shortcuts] có thể đồng bộ độc lập hoàn toàn
+  mà không cần ghi đè file Template hiện có trên máy đích!
+
+2. CÁCH SỬ DỤNG:
+--------------------------------------------------------------------------------
+A. SAO LƯU (TRÊN MÁY ĐÃ CÀI CHUẨN):
+   - Bước 1: Đóng SketchUp (hoặc bấm YES khi hộp thoại hỏi tự đóng SketchUp).
+   - Bước 2: Chạy file "1_SAO_LUU_GIAO_DIEN.bat".
+   - Bước 3: Trên Bảng Lựa Chọn, chọn phiên bản SketchUp nguồn, chọn vị trí lưu
+             file .zip (mặc định trong thư mục công cụ) và tích/bỏ tích từng
+             hạng mục muốn đóng gói -> bấm [Bắt đầu Sao Lưu (.zip)].
+   - Bước 4: Xem bảng Báo Cáo Kết Quả (liệt kê đầy đủ những mục đã lưu và vị trí
+             lưu file chính + bản dự phòng lịch sử trong lich_su_sao_luu).
+
+B. KHÔI PHỤC (TRÊN MÁY MỚI HOẶC PHIÊN BẢN SKETCHUP KHÁC):
+   - Bước 1: Đóng SketchUp hoàn toàn.
+   - Bước 2: Chạy file "2_KHOI_PHUC_GIAO_DIEN.bat".
+   - Bước 3: Chọn file "sketchup_dong_bo_backup.zip" (cũng hỗ trợ mở lại các file
+             .json cũ của bản v1.0).
+   - Bước 4: Chọn phiên bản SketchUp đích (2023/2024/2025/2026...), tích chọn từng
+             hạng mục muốn khôi phục -> bấm [Áp dụng Khôi Phục].
+   - Bước 5: Xem bảng Báo Cáo Kết Quả chi tiết từng hạng mục và danh sách file
+             dự phòng (.bak), sau đó mở SketchUp lên và sử dụng ngay!
+
+3. LƯU TRỮ AN TOÀN:
+--------------------------------------------------------------------------------
+- Mỗi lần sao lưu luôn tự động lưu thêm 1 bản có ngày giờ vào thư mục:
+  lich_su_sao_luu\sketchup_sync_YYYYMMDD_HHMMSS.zip
+- Mỗi lần khôi phục luôn tự động sao lưu file gốc sang đuôi .bak_YYYYMMDD_HHMMSS
+  (nếu tích chọn tùy chọn dự phòng).
+================================================================================
